@@ -10,6 +10,8 @@ class EnglishReadingHelper {
     this.isEnabled = true;
     this.isProcessing = false; // 防止重复处理
     this.observer = null; // 存储观察器引用
+    this.hideTooltipTimer = null; // 延迟隐藏定时器
+    this.currentHoveredElement = null; // 当前悬停的元素
     
     this.init();
   }
@@ -115,6 +117,19 @@ class EnglishReadingHelper {
     
     this.tooltip.querySelector('.erh-ignore-btn').addEventListener('click', () => {
       this.ignoreCurrentWord();
+    });
+    
+    // 鼠标进入tooltip时取消隐藏
+    this.tooltip.addEventListener('mouseenter', () => {
+      if (this.hideTooltipTimer) {
+        clearTimeout(this.hideTooltipTimer);
+        this.hideTooltipTimer = null;
+      }
+    });
+    
+    // 鼠标离开tooltip时延迟隐藏
+    this.tooltip.addEventListener('mouseleave', () => {
+      this.scheduleHideTooltip();
     });
   }
 
@@ -222,8 +237,8 @@ class EnglishReadingHelper {
       
       // 为高亮词汇添加事件监听
       wrapper.querySelectorAll('.erh-highlight').forEach(span => {
-        span.addEventListener('mouseenter', (e) => this.showTooltip(e));
-        span.addEventListener('mouseleave', () => this.hideTooltip());
+        span.addEventListener('mouseenter', (e) => this.handleWordMouseEnter(e));
+        span.addEventListener('mouseleave', () => this.handleWordMouseLeave());
       });
     }
   }
@@ -269,6 +284,30 @@ class EnglishReadingHelper {
     return frequency > this.vocabularyLevel;
   }
 
+  handleWordMouseEnter(event) {
+    // 取消之前的隐藏定时器
+    if (this.hideTooltipTimer) {
+      clearTimeout(this.hideTooltipTimer);
+      this.hideTooltipTimer = null;
+    }
+    
+    this.currentHoveredElement = event.target;
+    this.showTooltip(event);
+  }
+  
+  handleWordMouseLeave() {
+    // 延迟隐藏，给用户时间移动鼠标到tooltip
+    this.scheduleHideTooltip();
+  }
+  
+  scheduleHideTooltip() {
+    // 300ms延迟，给用户足够时间移动鼠标
+    this.hideTooltipTimer = setTimeout(() => {
+      this.hideTooltip();
+      this.hideTooltipTimer = null;
+    }, 300);
+  }
+
   async showTooltip(event) {
     const target = event.target;
     const word = target.dataset.word;
@@ -288,11 +327,15 @@ class EnglishReadingHelper {
     const sentence = this.extractSentence(target);
     this.tooltip.querySelector('.erh-example').textContent = sentence;
     
-    // 定位提示框
-    const rect = target.getBoundingClientRect();
+    // 显示tooltip以获取其高度
     this.tooltip.style.display = 'block';
-    this.tooltip.style.left = rect.left + 'px';
-    this.tooltip.style.top = (rect.bottom + window.scrollY + 5) + 'px';
+    this.tooltip.style.visibility = 'hidden';
+    
+    // 智能定位提示框
+    this.positionTooltip(target);
+    
+    // 显示tooltip
+    this.tooltip.style.visibility = 'visible';
     
     // 保存当前单词信息
     this.currentWordInfo = {
@@ -301,10 +344,46 @@ class EnglishReadingHelper {
       ...wordInfo
     };
   }
+  
+  positionTooltip(target) {
+    const rect = target.getBoundingClientRect();
+    const tooltipRect = this.tooltip.getBoundingClientRect();
+    const viewportHeight = window.innerHeight;
+    const scrollY = window.scrollY;
+    
+    // 默认向下显示的位置
+    let top = rect.bottom + scrollY + 5;
+    let left = rect.left;
+    
+    // 检查是否会超出屏幕底部
+    const spaceBelow = viewportHeight - rect.bottom;
+    const spaceAbove = rect.top;
+    
+    if (spaceBelow < tooltipRect.height + 10 && spaceAbove > tooltipRect.height + 10) {
+      // 空间不足，向上显示
+      top = rect.top + scrollY - tooltipRect.height - 5;
+      this.tooltip.classList.add('erh-tooltip-above');
+    } else {
+      this.tooltip.classList.remove('erh-tooltip-above');
+    }
+    
+    // 检查左右边界
+    const viewportWidth = window.innerWidth;
+    if (left + tooltipRect.width > viewportWidth - 10) {
+      left = viewportWidth - tooltipRect.width - 10;
+    }
+    if (left < 10) {
+      left = 10;
+    }
+    
+    this.tooltip.style.left = left + 'px';
+    this.tooltip.style.top = top + 'px';
+  }
 
   hideTooltip() {
     if (this.tooltip) {
       this.tooltip.style.display = 'none';
+      this.currentHoveredElement = null;
     }
   }
 

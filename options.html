@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Reading Helper - 设置</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #f5f7fa;
+    }
+    
+    .container {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    h1 {
+      color: #333;
+      border-bottom: 2px solid #667eea;
+      padding-bottom: 10px;
+    }
+    
+    .section {
+      margin: 30px 0;
+    }
+    
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 15px;
+    }
+    
+    .setting-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    
+    .setting-label {
+      font-size: 14px;
+      color: #666;
+    }
+    
+    .setting-description {
+      font-size: 12px;
+      color: #999;
+      margin-top: 5px;
+    }
+    
+    input[type="range"] {
+      width: 200px;
+    }
+    
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+    }
+    
+    .btn-save {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    
+    .btn-save:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+    
+    .status {
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 6px;
+      display: none;
+    }
+    
+    .status.success {
+      background: #d4edda;
+      color: #155724;
+      display: block;
+    }
+    
+    .status.error {
+      background: #f8d7da;
+      color: #721c24;
+      display: block;
+    }
+    
+    .api-settings {
+      background: #fff3cd;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 4px solid #ffc107;
+      margin: 20px 0;
+    }
+    
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      margin-top: 10px;
+      font-family: monospace;
+    }
+    
+    .test-btn {
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚙️ English Reading Helper 设置</h1>
+    
+    <div class="section">
+      <div class="section-title">基本设置</div>
+      
+      <div class="setting-item">
+        <div>
+          <div class="setting-label">词汇量级别</div>
+          <div class="setting-description">数值越低，识别的生词越多</div>
+        </div>
+        <div>
+          <input type="range" id="vocabularyLevel" min="1000" max="10000" step="500">
+          <span id="vocabValue">4000</span>
+        </div>
+      </div>
+      
+      <div class="setting-item">
+        <div>
+          <div class="setting-label">启用扩展</div>
+          <div class="setting-description">全局开关</div>
+        </div>
+        <input type="checkbox" id="isEnabled" checked>
+      </div>
+      
+      <div class="setting-item">
+        <div>
+          <div class="setting-label">自动检测生词</div>
+          <div class="setting-description">页面加载时自动识别生词</div>
+        </div>
+        <input type="checkbox" id="autoDetect" checked>
+      </div>
+    </div>
+    
+    <div class="section">
+      <div class="section-title">显示选项</div>
+      
+      <div class="setting-item">
+        <div>
+          <div class="setting-label">显示音标</div>
+          <div class="setting-description">在翻译框中显示单词音标</div>
+        </div>
+        <input type="checkbox" id="showPhonetic" checked>
+      </div>
+      
+      <div class="setting-item">
+        <div>
+          <div class="setting-label">显示例句</div>
+          <div class="setting-description">显示单词所在的原文句子</div>
+        </div>
+        <input type="checkbox" id="showExample" checked>
+      </div>
+      
+      <div class="setting-item">
+        <div>
+          <div class="setting-label">高亮颜色</div>
+          <div class="setting-description">选择生词高亮颜色</div>
+        </div>
+        <input type="color" id="highlightColor" value="#ffd700">
+      </div>
+    </div>
+    
+    <div class="section">
+      <div class="section-title">翻译API设置</div>
+      
+      <div class="api-settings">
+        <p>💡 当前使用免费的词典API。如需更好的翻译效果，可配置有道API：</p>
+        <div class="setting-item">
+          <div>
+            <div class="setting-label">有道API App Key</div>
+            <div class="setting-description">从有道智云获取</div>
+          </div>
+        </div>
+        <input type="text" id="youdaoAppKey" placeholder="留空使用免费API">
+        
+        <div class="setting-item">
+          <div>
+            <div class="setting-label">有道API App Secret</div>
+            <div class="setting-description">从有道智云获取</div>
+          </div>
+        </div>
+        <input type="text" id="youdaoAppSecret" placeholder="留空使用免费API">
+        
+        <button class="test-btn" id="testApi">测试API</button>
+      </div>
+    </div>
+    
+    <div class="section">
+      <div class="section-title">数据管理</div>
+      
+      <div class="setting-item">
+        <div>
+          <div class="setting-label">清除所有收藏</div>
+          <div class="setting-description">删除所有收藏的单词（不可恢复）</div>
+        </div>
+        <button id="clearData" style="background: #dc3545; color: white; border: none; padding: 8px 20px; border-radius: 4px; cursor: pointer;">清除数据</button>
+      </div>
+      
+      <div class="setting-item">
+        <div>
+          <div class="setting-label">导出收藏</div>
+          <div class="setting-description">导出所有收藏的单词</div>
+        </div>
+        <button id="exportData" style="background: #007bff; color: white; border: none; padding: 8px 20px; border-radius: 4px; cursor: pointer;">导出JSON</button>
+      </div>
+    </div>
+    
+    <div id="status" class="status"></div>
+    
+    <button class="btn-save" id="saveSettings">保存设置</button>
+  </div>
+  
+  <script src="options.js"></script>
+</body>
+</html>

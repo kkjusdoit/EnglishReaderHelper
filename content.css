@@ -1,0 +1,207 @@
+/* English Reading Helper Styles */
+
+/* 高亮样式 - 更醒目 */
+.erh-highlight {
+  background-color: #ffeb3b !important;
+  padding: 2px 4px !important;
+  border-radius: 3px !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  position: relative !important;
+  display: inline-block !important;
+  border-bottom: 2px solid #ffc107 !important;
+}
+
+.erh-highlight:hover {
+  background-color: #ffd54f !important;
+  transform: scale(1.05) !important;
+}
+
+/* 已收藏的单词 */
+.erh-collected {
+  background: linear-gradient(180deg, transparent 60%, #90ee90 60%);
+  cursor: default;
+}
+
+/* 已忽略的单词 */
+.erh-ignored {
+  background: none;
+  cursor: default;
+}
+
+/* 提示框样式 */
+.erh-tooltip {
+  position: absolute;
+  z-index: 999999;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 12px;
+  display: none;
+  max-width: 400px;
+  min-width: 280px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.erh-word-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.erh-word {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.erh-phonetic {
+  font-size: 14px;
+  color: #666;
+  font-style: italic;
+}
+
+.erh-definition {
+  font-size: 14px;
+  color: #444;
+  line-height: 1.4;
+  padding: 8px;
+  background: #f8f9fa;
+  border-radius: 4px;
+}
+
+.erh-translation {
+  font-size: 14px;
+  color: #2c3e50;
+  padding: 8px;
+  background: #e8f4fd;
+  border-radius: 4px;
+  border-left: 3px solid #2196f3;
+}
+
+.erh-example {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.4;
+  padding: 8px;
+  background: #fafafa;
+  border-radius: 4px;
+  font-style: italic;
+  position: relative;
+  margin-top: 4px;
+}
+
+.erh-example::before {
+  content: "例句: ";
+  font-weight: bold;
+  font-style: normal;
+  color: #999;
+}
+
+.erh-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.erh-collect-btn,
+.erh-ignore-btn {
+  flex: 1;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.erh-collect-btn {
+  background: #4caf50;
+  color: white;
+}
+
+.erh-collect-btn:hover {
+  background: #45a049;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.erh-ignore-btn {
+  background: #f0f0f0;
+  color: #666;
+}
+
+.erh-ignore-btn:hover {
+  background: #e0e0e0;
+  transform: translateY(-1px);
+}
+
+/* 动画效果 */
+@keyframes highlightPulse {
+  0% {
+    background-position: 0 100%;
+  }
+  50% {
+    background-position: 0 60%;
+  }
+  100% {
+    background-position: 0 100%;
+  }
+}
+
+.erh-highlight.erh-new {
+  animation: highlightPulse 2s ease-in-out;
+}
+
+/* 深色模式适配 */
+@media (prefers-color-scheme: dark) {
+  .erh-tooltip {
+    background: #2b2b2b;
+    border-color: #444;
+    color: #e0e0e0;
+  }
+  
+  .erh-word {
+    color: #f0f0f0;
+  }
+  
+  .erh-phonetic {
+    color: #aaa;
+  }
+  
+  .erh-definition {
+    background: #1a1a1a;
+    color: #d0d0d0;
+  }
+  
+  .erh-translation {
+    background: #1e3a4c;
+    color: #b3d9ff;
+    border-left-color: #64b5f6;
+  }
+  
+  .erh-example {
+    background: #1f1f1f;
+    color: #b0b0b0;
+  }
+  
+  .erh-collect-btn {
+    background: #388e3c;
+  }
+  
+  .erh-collect-btn:hover {
+    background: #2e7d32;
+  }
+  
+  .erh-ignore-btn {
+    background: #333;
+    color: #ccc;
+  }
+  
+  .erh-ignore-btn:hover {
+    background: #444;
+  }
+}

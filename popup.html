@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>English Reading Helper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 头部 -->
+    <header class="header">
+      <h1 class="title">📚 英文阅读助手</h1>
+      <div class="toggle-switch">
+        <input type="checkbox" id="enableToggle" checked>
+        <label for="enableToggle"></label>
+      </div>
+    </header>
+
+    <!-- 词汇量设置 -->
+    <section class="vocabulary-section">
+      <h2 class="section-title">词汇量级别</h2>
+      <div class="vocabulary-slider">
+        <input type="range" id="vocabularyLevel" min="1000" max="10000" step="500" value="4000">
+        <div class="slider-labels">
+          <span>初级</span>
+          <span id="vocabularyValue">4000</span>
+          <span>高级</span>
+        </div>
+      </div>
+      <div class="level-description" id="levelDescription">
+        中级水平 - 大学四级词汇量
+      </div>
+    </section>
+
+    <!-- 统计信息 -->
+    <section class="stats-section">
+      <h2 class="section-title">学习统计</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="todayWords">0</div>
+          <div class="stat-label">今日新词</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="totalWords">0</div>
+          <div class="stat-label">总收藏</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="weekWords">0</div>
+          <div class="stat-label">本周新词</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="readingStreak">0</div>
+          <div class="stat-label">连续天数</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 最近收藏的单词 -->
+    <section class="recent-words-section">
+      <h2 class="section-title">最近收藏</h2>
+      <div class="words-list" id="recentWords">
+        <div class="empty-state">暂无收藏的单词</div>
+      </div>
+    </section>
+
+    <!-- 功能按钮 -->
+    <section class="actions-section">
+      <button class="action-btn primary" id="viewAllWords">
+        <span class="btn-icon">📖</span>
+        查看生词本
+      </button>
+      <button class="action-btn secondary" id="exportWords">
+        <span class="btn-icon">📤</span>
+        导出单词
+      </button>
+      <button class="action-btn secondary" id="settings">
+        <span class="btn-icon">⚙️</span>
+        设置
+      </button>
+    </section>
+
+    <!-- 快速操作 -->
+    <section class="quick-actions">
+      <label class="checkbox-item">
+        <input type="checkbox" id="autoDetect" checked>
+        <span>自动检测生词</span>
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" id="showPhonetic" checked>
+        <span>显示音标</span>
+      </label>
+      <label class="checkbox-item">
+        <input type="checkbox" id="showExample" checked>
+        <span>显示例句</span>
+      </label>
+    </section>
+  </div>
+
+  <!-- 导出弹窗 -->
+  <div class="modal" id="exportModal">
+    <div class="modal-content">
+      <h3>导出单词</h3>
+      <div class="export-options">
+        <button class="export-btn" data-format="csv">
+          导出为 CSV
+        </button>
+        <button class="export-btn" data-format="anki">
+          导出为 Anki
+        </button>
+        <button class="export-btn" data-format="json">
+          导出为 JSON
+        </button>
+      </div>
+      <button class="close-modal" id="closeExport">关闭</button>
+    </div>
+  </div>
+
+  <!-- 单词列表弹窗 -->
+  <div class="modal" id="wordsModal">
+    <div class="modal-content large">
+      <h3>我的生词本</h3>
+      <div class="words-search">
+        <input type="text" id="searchWord" placeholder="搜索单词...">
+      </div>
+      <div class="words-container" id="allWordsList">
+        <!-- 动态生成单词列表 -->
+      </div>
+      <button class="close-modal" id="closeWords">关闭</button>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

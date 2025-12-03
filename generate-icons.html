@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate Icons</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f0f0f0;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    canvas {
+      border: 1px solid #ddd;
+      margin: 10px;
+    }
+    button {
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    button:hover {
+      background: #5a67d8;
+    }
+    .info {
+      background: #f8f9fa;
+      padding: 10px;
+      border-radius: 4px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>生成扩展图标</h1>
+    <div class="info">
+      点击下面的按钮生成图标，然后右键保存每个图标到 icons 文件夹中。
+    </div>
+    
+    <button onclick="generateIcons()">生成图标</button>
+    
+    <div id="icons"></div>
+    
+    <div class="info">
+      <strong>保存说明：</strong>
+      <ol>
+        <li>创建 icons 文件夹</li>
+        <li>右键点击每个图标，选择"另存为"</li>
+        <li>分别保存为 icon-16.png, icon-48.png, icon-128.png</li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    function generateIcons() {
+      const sizes = [16, 48, 128];
+      const container = document.getElementById('icons');
+      container.innerHTML = '';
+      
+      sizes.forEach(size => {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        
+        // 创建渐变背景
+        const gradient = ctx.createLinearGradient(0, 0, size, size);
+        gradient.addColorStop(0, '#667eea');
+        gradient.addColorStop(1, '#764ba2');
+        
+        // 绘制背景
+        ctx.fillStyle = gradient;
+        ctx.fillRect(0, 0, size, size);
+        
+        // 绘制文字
+        ctx.fillStyle = 'white';
+        ctx.font = `bold ${Math.floor(size * 0.5)}px Arial`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('E', size / 2, size / 2);
+        
+        // 添加到页面
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = `
+          <h3>icon-${size}.png</h3>
+          <canvas id="canvas-${size}"></canvas>
+          <br>
+          <a download="icon-${size}.png" id="link-${size}">
+            <button>下载 ${size}x${size}</button>
+          </a>
+        `;
+        container.appendChild(wrapper);
+        
+        // 复制canvas内容
+        const displayCanvas = wrapper.querySelector(`#canvas-${size}`);
+        displayCanvas.width = size;
+        displayCanvas.height = size;
+        displayCanvas.getContext('2d').drawImage(canvas, 0, 0);
+        
+        // 设置下载链接
+        canvas.toBlob(blob => {
+          const url = URL.createObjectURL(blob);
+          wrapper.querySelector(`#link-${size}`).href = url;
+        });
+      });
+    }
+    
+    // 自动生成图标
+    window.onload = generateIcons;
+  </script>
+</body>
+</html>
